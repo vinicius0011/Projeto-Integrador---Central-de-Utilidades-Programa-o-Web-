@@ -66,31 +66,106 @@ function simularInvestimento() {
   
 }
 
-/*Divisor de despesas*/
+/*Divisor de despesas atualizado 2º Parte do Projeto*/
 
 function dividirDespesas() {
 
-    let val_despesa = 0;
+    // Array armazenar as despesas
+    let despesas = [];
+
     let total_despesas = 0;
     let total_pessoas = 0;
     let valor_dividido = 0;
+    let continuar = "S";
 
-    do {
-        val_despesa = parseFloat(prompt("Informe o valor da despesa: R$"));
+    // Função cadastrar despesas
+    function cadastrarDespesas() {
 
-        if (val_despesa > 0) {
-            total_despesas = total_despesas + val_despesa;
+        while (continuar.toUpperCase() == "S") {
+
+            let descricao = prompt("Informe a despesa:");
+
+            let val_despesa = parseFloat(prompt("Informe o valor da despesa: R$"));
+
+            // Validação do valor da despesa
+            while (isNaN(val_despesa) || val_despesa <= 0) {
+
+                alert("Valor inválido! Informe um valor maior que zero.");
+
+                val_despesa = parseFloat(prompt("Informe o valor da despesa: R$"));
+            }
+
+            // Objeto da despesa
+            let despesa = {
+                descricao: descricao,
+                valor: val_despesa
+            };
+
+            // Inserindo o objeto no array
+            despesas.push(despesa);
+
+            continuar = prompt("Deseja informar outra despesa? (S -> SIM / N -> NÃO): ");
+
+        }
+    }
+
+    // Função para calcular o total das despesas
+    function calcularTotal() {
+
+        for (let i = 0; i < despesas.length; i++) {
+
+            total_despesas = total_despesas + despesas[i].valor;
+
         }
 
-    } while (val_despesa != 0);
+    }
 
-    total_pessoas = parseInt(prompt("Informe a quantidade de pessoas: "));
+    // Função calcular quantidade de pesoas
+    function informarPessoas() {
 
-    valor_dividido = total_despesas / total_pessoas;
+        total_pessoas = parseInt(prompt("Informe a quantidade de pessoas:"));
 
-    alert("Total das despesas: R$ " + total_despesas.toFixed(2));
-    alert("Quantidade de pessoas: " + total_pessoas);
-    alert("Valor pago por pessoa: R$ " + valor_dividido.toFixed(2));
+        while (isNaN(total_pessoas) || total_pessoas <= 0) {
+
+            alert("Quantidade inválida! Informe um número maior que zero.");
+
+            total_pessoas = parseInt(prompt("Informe a quantidade de pessoas:"));
+        }
+
+    }
+
+    //Função mostrar o resultado
+    function apresentarResultado() {
+
+        valor_dividido = total_despesas / total_pessoas;
+
+        let detalhamento = "DETALHAMENTO\n\n";
+
+        for (let i = 0; i < despesas.length; i++) {
+
+            detalhamento += despesas[i].descricao + "  R$ " + despesas[i].valor.toFixed(2) + "\n";
+
+        }
+
+        alert(detalhamento);
+
+        alert("TOTAL DAS DESPESAS: R$ " + total_despesas.toFixed(2));
+
+        alert("QUANTIDADE DE PESSOAS: " + total_pessoas);
+
+        alert("VALOR PAGO POR CADA PESSOA: R$ " + valor_dividido.toFixed(2));
+
+    }
+
+    //Executar as funções 
+    
+    cadastrarDespesas();
+
+    calcularTotal();
+
+    informarPessoas();
+
+    apresentarResultado();
 
 }
 
