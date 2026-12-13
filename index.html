@@ -1,18 +1,154 @@
 <!DOCTYPE html>
-<html>
+
+<html lang="pt-br">
+
 <head>
-	<meta charset="utf-8">
+	<meta charset="utf-8">     
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Central de Utilidades</title>
-	<link rel="stylesheet" href="css/style.css">
-	<script src="js/script.js" defer></script>
+
+
+<title>Central de Utilidades</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/script.js" defer></script>
+
+
 </head>
 
 <body>
 
-	<h2>Central de Utilidades</h2>
-	<p> O Projeto Integrador proposto pela disciplina de Programação Web I, visa a criação de uma página Web denominada "Central de Utilidades".</p>
-	<p>Essa página Web será capaz de realizar alguns cálculos para determinadas instâncias propostas pela atividade. Como é um projeto incremental, proposto em etapas bem definidas, aplicaremos praticamente todo o conteúdo visto até o momento.</p> 
+<header>
+    <h1>Central de Utilidades</h1>
+
+    <p>
+       O Projeto Integrador proposto pela disciplina de Programação Web I, visa a criação de uma página Web denominada "Central de Utilidades". Essa página Web será capaz de realizar alguns cálculos para determinadas instâncias propostas pela atividade.
+    </p>
+
+    <nav>
+        <a href="#descontos">Descontos</a>
+        <a href="#parcelas">Parcelas</a>
+        <a href="#investimentos">Investimentos</a>
+        <a href="#despesas">Despesas</a>
+    </nav>
+</header>
+
+<main>
+
+	<!-- Calculadora Descontos -->
+    
+    <section id="descontos">
+
+        <h2>Calculadora de Descontos</h2>
+
+        <form id="formDesconto">
+
+            <label for="preco">Preço do produto (R$):</label>
+            <input type="number" id="preco" min="0.01" step="0.01" required>
+
+            <label for="desconto">Percentual de desconto (%):</label>
+            <input type="number" id="desconto" min="0" max="100" step="0.01" required>
+
+            <button type="submit">Calcular desconto</button>
+            <button type="reset">Limpar</button>
+
+        </form>
+
+        <div id="resultadoDesconto" class="resultado" aria-live="polite"></div>
+
+    </section>
+
+
+    <!-- Calculadora Parcelas -->
+
+    <section id="parcelas">
+
+        <h2>Calculadora de Parcelas</h2>
+
+        <form id="formParcelas">
+
+            <label for="valorCompra">Valor total da compra (R$):</label>
+            <input type="number" id="valorCompra" min="0.01" step="0.01" required>
+
+            <label for="quantParcelas">Quantidade de parcelas:</label>
+            <input type="number" id="quantParcelas" min="1" step="1" required>
+
+            <button type="submit">Calcular parcelas</button>
+            <button type="reset">Limpar</button>
+
+        </form>
+
+        <div id="resultadoParcelas" class="resultado" aria-live="polite"></div>
+
+    </section>
+
+
+    <!-- Calculadora de investimentos -->
+
+    <section id="investimentos">
+
+        <h2>Simulador de Investimentos</h2>
+
+        <form id="formInvestimento">
+
+            <label for="valorInicial">Valor inicial (R$):</label>
+            <input type="number" id="valorInicial" min="0" step="0.01" required>
+
+            <label for="aporte">Aporte mensal (R$):</label>
+            <input type="number" id="aporte" min="0" step="0.01" required>
+
+            <label for="taxa">Taxa mensal (%):</label>
+            <input type="number" id="taxa" min="0" step="0.01" required>
+
+            <label for="meses">Período em meses:</label>
+            <input type="number" id="meses" min="1" step="1" required>
+
+            <button type="submit">Simular investimento</button>
+            <button type="reset">Limpar</button>
+
+        </form>
+
+        <div id="resultadoInvestimento" class="resultado" aria-live="polite"></div>
+
+    </section>
+
+
+    <!-- Calculadora de divisor despesas -->
+
+    <section id="despesas">
+
+        <h2>Divisor de Despesas</h2>
+
+        <form id="formDespesa">
+
+            <label for="descricao">Descrição da despesa:</label>
+            <input type="text" id="descricao" required>
+
+            <label for="valorDespesa">Valor da despesa (R$):</label>
+            <input type="number" id="valorDespesa" min="0.01" step="0.01" required>
+
+            <button type="submit">Adicionar despesa</button>
+
+
+        </form>
+
+        <h3>Despesas Cadastradas</h3>
+
+        <ul id="listaDespesas"></ul>
+
+        <label for="pessoas">Quantidade de pessoas:</label>
+        <input type="number" id="pessoas" min="1" step="1" value="1">
+
+        <div id="resultadoDespesas" class="resultado" aria-live="polite"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    <p>Central de Utilidades - Projeto Integrador | Programação Web I</p>
+</footer>
 
 </body>
+
 </html>
