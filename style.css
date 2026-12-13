@@ -1,1 +1,311 @@
+/*Configurações geraris*/
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+/*Cabeçalho*/
+
+header {
+    background-color: #174a70;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+header h1 {
+    margin-bottom: 10px;
+}
+
+nav {
+    margin-top: 20px;
+    display:flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/*Conteúdo da main */
+
+main {
+    max-width: 900px;
+    width: 90%;
+    margin: 30px auto;
+}
+
+
+/*Seções*/
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+section h2 {
+    color: #174a70;
+    margin-bottom: 20px;
+}
+
+section h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+
+/*Formularios*/
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 100%;
+}
+
+input:focus {
+    outline: 2px solid #174a70;
+}
+
+
+/*Botão*/
+
+button {
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #174a70;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #226b9e;
+}
+
+
+/*Resultado*/
+
+.resultado {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #eaf3f9;
+    border-radius: 5px;
+    white-space: pre-line;
+}
+
+.resultado:empty {
+    display: none;
+}
+
+
+/*Lista despesas*/
+
+#listaDespesas {
+    list-style: none;
+}
+
+#listaDespesas li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    background-color: #f2f2f2;
+    border-radius: 5px;
+}
+
+#listaDespesas button {
+    background-color: #c0392b;
+    margin: 0;
+    padding: 8px 12px;
+}
+
+
+/*Rodape*/
+
+footer {
+    background-color: #174a70;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/*Botão apagar reset*/
+
+.btn-reset {
+    background-color: #777;
+}
+
+.btn-reset:hover {
+    background-color: #555;
+}
+
+/*Responsividade*/
+
+/*MODO DESKTOP (>= 1024px)*/
+
+@media screen and (min-width: 1024px) {
+
+    main {
+        max-width: 1100px;
+        width: 85%;
+    }
+
+    section {
+        padding: 30px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    nav {
+        gap: 30px;
+    }
+
+    form button {
+        width: 100%;
+    }
+
+}
+
+
+/*MODO TABLET (768px até 1023px)*/
+
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+
+    main {
+        width: 90%;
+    }
+
+    section {
+        padding: 22px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    input {
+        font-size: 15px;
+    }
+
+    button {
+        font-size: 15px;
+    }
+
+}
+
+
+/*MODO CELULAR (< 768px)*/
+
+@media screen and (max-width: 767px) {
+
+    header {
+        padding: 20px 10px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    main {
+        width: 95%;
+        margin: 20px auto;
+    }
+
+    section {
+        padding: 18px;
+        margin-bottom: 18px;
+    }
+
+    section h2 {
+        font-size: 20px;
+    }
+
+    section h3 {
+        font-size: 17px;
+    }
+
+    input {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+    }
+
+    #listaDespesas li {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #listaDespesas button {
+        width: 100%;
+    }
+
+    .resultado {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+    }
+
+    footer {
+        padding: 15px 10px;
+        font-size: 13px;
+    }
+
+}
